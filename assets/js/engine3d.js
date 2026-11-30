@@ -69,11 +69,11 @@
   M.moveTo(-1.55, -0.85); M.lineTo(-1.55, 0.85); M.lineTo(-1.15, 0.85); M.lineTo(-0.62, 0.05);
   M.lineTo(-0.1, 0.85); M.lineTo(0.3, 0.85); M.lineTo(0.3, -0.85); M.lineTo(-0.08, -0.85);
   M.lineTo(-0.08, 0.2); M.lineTo(-0.62, -0.55); M.lineTo(-1.16, 0.2); M.lineTo(-1.16, -0.85); M.lineTo(-1.55, -0.85);
-  const charMat = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, metalness: 0.55, roughness: 0.4 });
+  const charMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 0.25, roughness: 0.45, emissive: 0xffffff, emissiveIntensity: 0.16 });
   const mMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(M, extrude), charMat);
   emblem.add(mMesh);
   // pixel cubes at the top left of the M (the AI / data element)
-  const cubeMat = new THREE.MeshStandardMaterial({ color: CHAR, metalness: 0.6, roughness: 0.35 });
+  const cubeMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 0.35, roughness: 0.3, emissive: 0xffffff, emissiveIntensity: 0.14 });
   const cubeSpots = [[-1.05, 1.2], [-0.72, 1.2], [-0.72, 1.53], [-1.38, 1.2], [-1.05, 0.87]];
   const cubes = cubeSpots.map(([x, y], i) => {
     const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), cubeMat);
@@ -93,7 +93,8 @@
   const uMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(U, extrude), redMat);
   emblem.add(uMesh);
   emblem.position.set(-0.22, -0.2, -0.16); emblem.scale.setScalar(0.92);
-  const coreLight = new THREE.PointLight(RED, 1.6, 4); coreLight.position.set(0.6, 0, 1.4); core.add(coreLight);
+  const coreLight = new THREE.PointLight(RED, 1.1, 4); coreLight.position.set(1.2, -0.6, -0.9); core.add(coreLight);
+  const front = new THREE.DirectionalLight(0xffffff, 0.9); front.position.set(0, 1, 8); scene.add(front);
 
   /* ---------- orbiting energy nodes ---------- */
   const orbits = [];
