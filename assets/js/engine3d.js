@@ -11,6 +11,16 @@
   const RED = 0xe11b22, CHAR = 0x2a2a2e;
 
   const scene = new THREE.Scene();
+  // small studio scene baked into an environment map so metal surfaces get real reflections
+  const studio = new THREE.Scene();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x0c0c0e, side: THREE.BackSide })); studio.add(box);
+  const panel = (w, h, color, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };
+  panel(10, 3, 0xffffff, 0, 7, 3); panel(4, 8, 0xe8eef5, -8, 1, 4); panel(3, 8, 0xe11b22, 8, -1, 2); panel(6, 2, 0x9aa6b2, 0, -6, 6); panel(6, 6, 0x5a0a0d, 0, 2, -9);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envMap = pmrem.fromScene(studio, 0.02).texture;
+  // neutral version (no red panels) so the silver M stays silver
+  studio.children.filter(m => m.material && m.material.color && (m.material.color.getHex() === 0xe11b22 || m.material.color.getHex() === 0x5a0a0d)).forEach(m => m.material.color.setHex(0x3a3f46));
+  const envSilver = pmrem.fromScene(studio, 0.03).texture;
   scene.fog = new THREE.FogExp2(0x141416, 0.045);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 0.4, 11);
@@ -18,8 +28,8 @@
   // lights
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-5, 6, 6); scene.add(key);
-  const rim = new THREE.PointLight(RED, 3.2, 14); rim.position.set(4, -2, 3); scene.add(rim);
-  const back = new THREE.PointLight(RED, 2.2, 14); back.position.set(-2, 4, -4); scene.add(back);
+  const rim = new THREE.PointLight(0xdfe6ee, 0.6, 14); rim.position.set(4, -2, 3); scene.add(rim);
+  const back = new THREE.PointLight(RED, 0.8, 14); back.position.set(-2, 4, -4); scene.add(back);
 
   const world = new THREE.Group(); scene.add(world);
   const core = new THREE.Group(); world.add(core);
@@ -63,20 +73,21 @@
 
   /* ---------- MU emblem ---------- */
   const emblem = new THREE.Group(); core.add(emblem);
-  const extrude = { depth: 0.32, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 3, curveSegments: 28 };
+  const extrude = { depth: 0.46, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 8, curveSegments: 48 };
   // M (left leg, diagonal down to centre, right leg)
   const M = new THREE.Shape();
   M.moveTo(-1.55, -0.85); M.lineTo(-1.55, 0.85); M.lineTo(-1.15, 0.85); M.lineTo(-0.62, 0.05);
   M.lineTo(-0.1, 0.85); M.lineTo(0.3, 0.85); M.lineTo(0.3, -0.85); M.lineTo(-0.08, -0.85);
   M.lineTo(-0.08, 0.2); M.lineTo(-0.62, -0.55); M.lineTo(-1.16, 0.2); M.lineTo(-1.16, -0.85); M.lineTo(-1.55, -0.85);
-  const charMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 0.25, roughness: 0.45, emissive: 0xffffff, emissiveIntensity: 0.16 });
+  const SILVER = 0xb7c1cc;
+  const charMat = new THREE.MeshPhysicalMaterial({ color: SILVER, metalness: 0.72, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, envMap: envSilver, envMapIntensity: 1.1, emissive: 0x15191d, emissiveIntensity: 1 });
   const mMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(M, extrude), charMat);
   emblem.add(mMesh);
   // pixel cubes at the top left of the M (the AI / data element)
-  const cubeMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 0.35, roughness: 0.3, emissive: 0xffffff, emissiveIntensity: 0.14 });
+  const cubeMat = new THREE.MeshPhysicalMaterial({ color: SILVER, metalness: 0.72, roughness: 0.4, clearcoat: 0.35, clearcoatRoughness: 0.35, envMap: envSilver, envMapIntensity: 1.1, emissive: 0x15191d, emissiveIntensity: 1 });
   const cubeSpots = [[-1.05, 1.2], [-0.72, 1.2], [-0.72, 1.53], [-1.38, 1.2], [-1.05, 0.87]];
   const cubes = cubeSpots.map(([x, y], i) => {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), cubeMat);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28, 2, 2, 2), cubeMat);
     c.position.set(x, y + 0.05, 0.16); c.userData = { base: y + 0.05, ph: i * 1.3 }; emblem.add(c); return c;
   });
   // U turning into an up arrow
@@ -89,11 +100,11 @@
   U.lineTo(ux + uw - th, 1.05); U.lineTo(ux + uw - th, by + r0);
   U.absarc(ux + r0, by + r0, r0 - th, Math.PI * 2, Math.PI, true); // inner curve back
   U.lineTo(ux + th, 0.85); U.lineTo(ux, 0.85);
-  const redMat = new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.3 });
+  const redMat = new THREE.MeshPhysicalMaterial({ color: RED, emissive: RED, emissiveIntensity: 0.22, metalness: 0.35, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12, envMap, envMapIntensity: 1.1 });
   const uMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(U, extrude), redMat);
   emblem.add(uMesh);
   emblem.position.set(-0.22, -0.2, -0.16); emblem.scale.setScalar(0.92);
-  const coreLight = new THREE.PointLight(RED, 1.1, 4); coreLight.position.set(1.2, -0.6, -0.9); core.add(coreLight);
+  const coreLight = new THREE.PointLight(RED, 0.25, 3); coreLight.position.set(1.2, -0.6, -0.9); core.add(coreLight);
   const front = new THREE.DirectionalLight(0xffffff, 0.9); front.position.set(0, 1, 8); scene.add(front);
 
   /* ---------- orbiting energy nodes ---------- */
@@ -201,7 +212,7 @@
     core.scale.setScalar(0.6 + 0.4 * ease);
     shellDots.rotation.y = t * 0.06;
     cubes.forEach(c => { c.position.y = c.userData.base + Math.sin(t * 1.6 + c.userData.ph) * 0.06; c.rotation.x = c.rotation.y = Math.sin(t + c.userData.ph) * 0.25; });
-    redMat.emissiveIntensity = 0.3 + Math.sin(t * 2) * 0.12;
+    redMat.emissiveIntensity = 0.2 + Math.sin(t * 2) * 0.06;
     orbits.forEach((g, i) => g.children.forEach(n => { const u = n.userData; u.a += dt * u.s; n.position.set(Math.cos(u.a) * u.r, 0, Math.sin(u.a) * u.r); }));
     packets.forEach(m => { const u = m.userData; u.t = (u.t + dt * u.s) % 1; m.position.copy(u.p.getPoint(u.t)); m.material.opacity = 1; });
     runners.forEach(m => { const u = m.userData; u.t = (u.t + dt * 0.11) % 1; m.position.copy(gCurve.getPoint(u.t)); });
