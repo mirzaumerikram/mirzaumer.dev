@@ -19,3 +19,8 @@
 - Fiverr: https://www.fiverr.com/mirzaumerikram
 - Upwork: https://www.upwork.com/freelancers/~01cbf2591d36b6d93d
 - LinkedIn: https://www.linkedin.com/in/mirzaumerikram/
+
+## Case studies
+- [Shopify jewelry brand: Pixel, CAPI and catalog setup (98.77% match rate)](https://mirzaumer.dev/case-studies/shopify-jewelry-pixel-capi-setup/)
+- [Apparel brand: 7 day catalog test (8.55% CTR, CPM $87 to $32.50)](https://mirzaumer.dev/case-studies/apparel-catalog-test-meta-ads/)
+- [Canadian health brand: tiered retargeting with CAPI (5.52x ROAS on cart abandoners)](https://mirzaumer.dev/case-studies/health-brand-retargeting-capi/)
