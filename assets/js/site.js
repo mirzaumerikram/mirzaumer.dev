@@ -10,7 +10,7 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (!reduced && typeof window.Lenis !== 'undefined') {
+  if (false) { // native scrolling: smoother and lighter than smooth-scroll emulation
     lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
     if (hasGsap && window.ScrollTrigger) {
       lenis.on('scroll', ScrollTrigger.update);
@@ -51,14 +51,17 @@
   const nav = $('.nav');
   const heroEl = $('.hero');
   let lastY = 0;
+  let hh = heroEl ? heroEl.offsetHeight : 0, ticking = false, st = { s: null, d: null };
+  addEventListener('resize', () => { hh = heroEl ? heroEl.offsetHeight : 0; });
   const onScroll = () => {
-    const y = scrollY;
-    nav.classList.toggle('scrolled', y > 40);
-    const hh = heroEl ? heroEl.offsetHeight : 0;
-    nav.classList.toggle('on-dark', !!heroEl && y < hh - 70);
-    if (!root.classList.contains('menu-open')) nav.classList.toggle('hide', y > 500 && y > lastY + 4);
-    if (y < lastY - 4 || y < 500) nav.classList.remove('hide');
-    lastY = y;
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = scrollY, s = y > 40, d = !!heroEl && y < hh - 70;
+      if (s !== st.s) { nav.classList.toggle('scrolled', s); st.s = s; }
+      if (d !== st.d) { nav.classList.toggle('on-dark', d); st.d = d; }
+      lastY = y;
+    });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const navMap = new Map();
@@ -207,27 +210,7 @@
   /* ---------- intro (no preloader) ---------- */
   intro();
 
-  /* ---------- cursor + magnetic ---------- */
-  if (fine && !reduced) {
-    root.classList.add('has-cursor');
-    const cur = $('.cursor'), dot = $('.cursor-dot');
-    addEventListener('mousemove', e => { dot.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
-    document.addEventListener('mouseover', e => {
-      cur.classList.toggle('is-text', !!e.target.closest('input,textarea'));
-      cur.classList.toggle('is-link', !!e.target.closest('a,button,summary,select,[data-cursor],.case'));
-    });
-    addEventListener('mousedown', () => cur.classList.add('is-down'));
-    addEventListener('mouseup', () => cur.classList.remove('is-down'));
-    document.addEventListener('mouseleave', () => cur.style.opacity = 0);
-    document.addEventListener('mouseenter', () => cur.style.opacity = 1);
-    $$('[data-magnetic]').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * .25}px,${y * .35}px)`;
-      });
-      el.addEventListener('mouseleave', () => { el.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 600); });
-    });
-  }
+  /* native cursor (custom cursor removed for responsiveness) */
 
   /* ---------- services accordion ---------- */
   $$('.svc-row').forEach(btn => btn.addEventListener('click', () => {

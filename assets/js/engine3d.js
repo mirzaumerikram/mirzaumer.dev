@@ -4,7 +4,13 @@
   const canvas = document.getElementById('engine');
   if (!canvas || typeof THREE === 'undefined') return;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  // detect integrated / low power GPUs and render lighter on them
+  let weak = (navigator.hardwareConcurrency || 8) <= 4;
+  try { const g = document.createElement('canvas').getContext('webgl'), d = g && g.getExtension('WEBGL_debug_renderer_info');
+    const gpu = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '';
+    if (/Intel|HD Graphics|UHD|Iris|Mali|Adreno|PowerVR|SwiftShader|llvmpipe|Microsoft Basic/i.test(gpu)) weak = true;
+    const lose = g && g.getExtension('WEBGL_lose_context'); lose && lose.loseContext(); } catch (e) {}
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !weak, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { return; }
   window.__engine3d = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -175,13 +181,13 @@
   matrix(3.4, 3.1, -1.5, 6, 4); matrix(4.6, -2.3, -1, 5, 3);
 
   /* ---------- layout, interaction, loop ---------- */
-  let W = 0, H = 0, mobile = false;
+  let W = 0, H = 0, mobile = false, quality = weak ? 0.85 : 1.25;
   function size() {
     const r = canvas.getBoundingClientRect(); W = r.width; H = r.height; mobile = W < 760;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, quality));
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
-    dotMat.uniforms.uScale.value = Math.min(devicePixelRatio || 1, 1.75) * (H / 900);
+    dotMat.uniforms.uScale.value = Math.min(devicePixelRatio || 1, 1.25) * (H / 900);
     if (mobile) { world.position.set(-0.15, 2.05, 0); world.scale.setScalar(0.38); }
     else { const wide = W / H; world.position.set(Math.min(3.1, 1.2 + wide * 1.05), 0.15, 0); world.scale.setScalar(1); }
   }
@@ -197,10 +203,13 @@
   addEventListener('scroll', () => { scrollP = Math.min(1, scrollY / (H || 1)); }, { passive: true });
 
   const clock = new THREE.Clock();
-  let running = false, intro = 0;
+  let running = false, intro = 0, perfN = 0, perfT = 0;
+  // weak GPUs render at 30 fps so scrolling and the mouse stay responsive
+  const minStep = weak ? 1 / 31 : 0; let acc = 0;
   function frame() {
     if (!running) return;
-    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if (minStep) { acc += clock.getDelta(); if (acc < minStep) { requestAnimationFrame(frame); return; } }
+    const dt = minStep ? Math.min(acc, 0.05) : Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime; acc = 0;
     intro = Math.min(1, intro + dt * 0.6);
     const ease = 1 - Math.pow(1 - intro, 3);
     pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -222,6 +231,10 @@
     camera.position.z = 11 + scrollP * 3; camera.position.y = 0.4 - scrollP * 1.2;
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
+    // adaptive quality: if frames are slow, lower the render resolution
+    perfN++; perfT += dt;
+    if (perfN === 45) { const avg = perfT / perfN; perfN = 0; perfT = 0;
+      if (avg > (minStep ? 0.045 : 0.022) && quality > 0.6) { quality = Math.max(0.6, quality - 0.25); size(); } }
     requestAnimationFrame(frame);
   }
   function start() { if (running) return; running = true; clock.getDelta(); requestAnimationFrame(frame); }
