@@ -46,12 +46,12 @@ Mirza Umer Ikram is a BS Computer Science graduate (2026) of the University of C
 
 | Client | Work | Result |
 |--------|------|--------|
-| **Plume Science** (Canada) | 3-tier retargeting build, CAPI integration | **5.52× ROAS** on cart abandoners |
-| **Vordele** (Apparel) | Creative testing across full catalog | **8.55% CTR**, CPM $87 → **$32.50** |
-| **Beverly Stays** (Travel) | Off-season traffic campaign | **747+ LPVs at $0.32/visit**, renewed |
+| **Canadian health brand** | 3-tier retargeting build, CAPI integration | **5.52× ROAS** on cart abandoners |
+| **Apparel brand** | Creative testing across full catalog | **8.55% CTR**, CPM $87 → **$32.50** |
+| **Phoenix short stay rental** | Off-season traffic campaign | **747+ LPVs at $0.32/visit**, renewed |
 | **PAM Contract AI** (Legal) | RAG agent on PAM 2006 construction contract | **Live on Vercel** with gated access |
 | **Avatar Pipeline** (Evren AI) | LoRA fine-tune, WAN 2.2, ComfyUI, lip-sync eval | 6,000 steps, **4 engines benchmarked** |
-| **Petnivo** (Pet care) | Pixel + EMQ repair, CBO→ABO restructure | Attribution fixed, US/UK/CA campaigns |
+| **Pet care store** | Pixel + EMQ repair, CBO→ABO restructure | Attribution fixed, US/UK/CA campaigns |
 
 ---
 
