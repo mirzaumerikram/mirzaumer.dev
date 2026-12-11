@@ -38,8 +38,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .skip:focus{left:12px}
 
 /* grain */
-body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
@@ -62,7 +60,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .cursor{position:fixed;left:0;top:0;z-index:120;pointer-events:none;display:none}
 .has-cursor .cursor{display:block}
 .cursor-ring{display:none}
-.has-cursor,.has-cursor *{cursor:none!important}
+
 .has-cursor input,.has-cursor textarea{cursor:text!important}
 .cursor-dot{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .2s}
 .cursor.is-link .cursor-dot{width:16px;height:16px;margin:-8px 0 0 -8px}
@@ -70,13 +68,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .cursor.is-text .cursor-dot{opacity:0}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;transition:transform .5s var(--ease),background .4s,backdrop-filter .4s}
-.nav.scrolled{background:rgba(244,244,245,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;transition:background .25s,border-color .25s,color .25s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(244,244,245,.96);border-bottom-color:var(--line)}
 .nav.hide{transform:translateY(-110%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:-.02em;font-size:17px}
 .brand-mark{width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1}
 .brand small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--fg-3);letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
-.nav-links{display:flex;gap:4px;align-items:center;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-links{display:flex;gap:4px;align-items:center;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
 .nav-links a{font-size:14px;padding:8px 14px;border-radius:999px;color:var(--fg-2);transition:color .25s,background .25s}
 .nav-links a:hover,.nav-links a.active{color:var(--fg);background:rgba(20,24,28,.06)}
 .nav-cta{display:flex;align-items:center;gap:14px}
@@ -461,7 +459,7 @@ dialog.drawer[open]{animation:drawerIn .6s var(--ease)}
 .nav.on-dark .status{color:rgba(255,255,255,.7)}
 .nav.on-dark .burger{border-color:rgba(255,255,255,.3)}
 .nav.on-dark .burger span{background:#fff}
-.nav.on-dark.scrolled{background:rgba(20,20,22,.6);border-bottom-color:rgba(255,255,255,.08)}
+.nav.on-dark.scrolled{background:rgba(20,20,22,.94);border-bottom-color:rgba(255,255,255,.08)}
 .menu-open .nav.on-dark{color:var(--fg)}
 .menu-open .nav.on-dark .burger span{background:var(--fg)}
 /* automation console */
@@ -487,3 +485,4 @@ dialog.drawer[open]{animation:drawerIn .6s var(--ease)}
 }
 
 .hero-role{font-family:var(--mono);font-size:clamp(11px,1vw,13px);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,244,245,.7);margin:0 0 18px;max-width:46ch;line-height:1.5}
+section[id],[id].sec{scroll-margin-top:84px}
