@@ -156,7 +156,6 @@
     const hero = $('.hero');
     if (hero) {
       gsap.to('.hero-content', { y: -90, opacity: .15, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('#engine', { yPercent: 12, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
 
     // case visuals parallax
@@ -169,13 +168,7 @@
     const ch = $('.contact-h');
     if (ch) gsap.from(ch, { scale: .92, transformOrigin: 'left bottom', ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'top 40%', scrub: true } });
 
-    // process horizontal pin on desktop
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
-      const track = $('.steps'); if (!track) return;
-      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.process', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    });
+    // process: plain grid, no scroll pinning (pinning made scrolling feel stuck)
 
     // review bars
     const bars = $('.bars');
