@@ -305,15 +305,36 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---------- contact form (mailto, no backend) ---------- */
+  /* ---------- contact form (Formspree, with email fallback) ---------- */
   const form = $('#leadForm');
-  form && form.addEventListener('submit', e => {
+  form && form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(form);
+    const d = new FormData(form), note = $('.form-note', form), btn = $('button[type=submit]', form);
     const subject = `Project inquiry: ${d.get('service')} | ${d.get('name')}`;
-    const bodyTxt = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nStore or website: ${d.get('site') || 'n/a'}\nService: ${d.get('service')}\nMonthly ad budget: ${d.get('budget')}\n\n${d.get('msg')}`;
-    location.href = `mailto:mirzaumerikram114@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyTxt)}`;
-    const note = $('.form-note', form); if (note) note.textContent = 'Opening your email app. If nothing happens, email mirzaumerikram114@gmail.com directly.';
+    d.append('_subject', subject);
+    const mailto = () => {
+      const bodyTxt = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nStore or website: ${d.get('site') || 'n/a'}\nService: ${d.get('service')}\nMonthly ad budget: ${d.get('budget')}\n\n${d.get('msg')}`;
+      location.href = `mailto:mirzaumerikram114@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyTxt)}`;
+    };
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { mailto(); return; }
+    btn && (btn.disabled = true); if (note) note.textContent = 'Sending...';
+    try {
+      const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error('send failed');
+      form.reset();
+      if (note) note.textContent = 'Thanks, your message was sent. I usually reply within a few hours.';
+      window.gtag && gtag('event', 'generate_lead', { form_id: 'leadForm', service: d.get('service'), budget: d.get('budget') });
+    } catch (err) {
+      if (note) note.textContent = 'Could not send. Opening your email app instead.';
+      mailto();
+    } finally { btn && (btn.disabled = false); }
+  });
+
+  /* track clicks to Fiverr */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="fiverr.com"]');
+    if (a && window.gtag) gtag('event', 'fiverr_click', { link_url: a.href, page_path: location.pathname });
   });
 
   /* year */
