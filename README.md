@@ -3,7 +3,7 @@
 # Mirza Umer Ikram
 ### Meta Ads and Conversion Tracking Specialist for Shopify and DTC Brands
 #### Supporting expertise: AI engineering and automation
-**Sialkot, Pakistan · Worldwide Remote**
+**Lahore, Pakistan · Worldwide Remote**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-mirzaumer.dev-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=black)](https://mirzaumer.dev)
 [![Fiverr](https://img.shields.io/badge/Fiverr-Level%202%20Seller%20★%204.9-1DBF73?style=for-the-badge&logo=fiverr&logoColor=white)](https://www.fiverr.com/mirzaumerikram)
