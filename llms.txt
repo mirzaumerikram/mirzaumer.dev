@@ -3,7 +3,8 @@
 > Mirza Umer is a Meta Ads and Conversion Tracking Specialist for Shopify and DTC Brands, based in Sialkot, Pakistan and working worldwide. Supporting expertise: AI engineering and automation. Fiverr Level 2 seller, 4.9 rating from 50+ verified Fiverr reviews, 100+ orders completed. BS Computer Science, University of Central Punjab (2026). Machine Learning Engineer at Evren AI.
 
 ## Services
-- [Meta Ads management](https://mirzaumer.dev/services/meta-ads-management/): Facebook and Instagram ads for Shopify and DTC brands, creative testing, retargeting, scaling.
+- [Meta Ads specialist for Shopify brands](https://mirzaumer.dev/services/meta-ads-management/): Facebook and Instagram ads for Shopify and DTC brands, creative testing, retargeting, scaling.
+- [Meta Ads audit and account rescue](https://mirzaumer.dev/services/meta-ads-audit/): written audit for ads that get clicks but no sales, falling ROAS, rejected ads or restricted accounts.
 - [Meta Pixel and Conversions API setup](https://mirzaumer.dev/services/meta-pixel-capi-setup/): server side tracking, deduplication, Event Match Quality, domain verification.
 - [n8n and AI automation](https://mirzaumer.dev/services/n8n-ai-automation/): Meta Lead Ads to WhatsApp and CRM, automated reporting, AI agents and RAG systems.
 
@@ -13,6 +14,9 @@
 - 98.77% pixel match rate with a 217 product catalog (Swiss jewelry brand)
 - $0.32 per landing page view, 747+ views (Phoenix short stay rental)
 - $9M+ revenue generated for clients
+
+## Working with US clients
+- Works with US Shopify and DTC stores in writing (Fiverr messages or email), based in GMT+5, weekly written reports, payment protected by Fiverr.
 
 ## Contact
 - Email: mirzaumerikram114@gmail.com

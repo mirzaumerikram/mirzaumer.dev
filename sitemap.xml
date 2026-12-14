@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mirzaumer.dev/</loc><lastmod>2026-10-01</lastmod><priority>1.0</priority></url>
-  <url><loc>https://mirzaumer.dev/services/meta-ads-management/</loc><lastmod>2026-10-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mirzaumer.dev/services/meta-pixel-capi-setup/</loc><lastmod>2026-10-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mirzaumer.dev/services/meta-ads-management/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mirzaumer.dev/services/meta-pixel-capi-setup/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mirzaumer.dev/services/meta-ads-audit/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://mirzaumer.dev/services/n8n-ai-automation/</loc><lastmod>2026-10-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://mirzaumer.dev/case-studies/shopify-jewelry-pixel-capi-setup/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://mirzaumer.dev/case-studies/apparel-catalog-test-meta-ads/</loc><lastmod>2026-12-11</lastmod></url>
