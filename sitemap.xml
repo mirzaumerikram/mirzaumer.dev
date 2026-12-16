@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mirzaumer.dev/</loc><lastmod>2026-10-01</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mirzaumer.dev/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
   <url><loc>https://mirzaumer.dev/services/meta-ads-management/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://mirzaumer.dev/services/meta-pixel-capi-setup/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://mirzaumer.dev/services/meta-ads-audit/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
@@ -13,4 +13,9 @@
   <url><loc>https://mirzaumer.dev/guides/fix-duplicate-purchase-events/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mirzaumer.dev/guides/meta-pixel-vs-conversions-api/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mirzaumer.dev/guides/meta-ads-clicks-but-no-sales/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/how-much-to-spend-on-facebook-ads-shopify/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/facebook-ads-strategy-for-clothing-brands/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/why-meta-ads-roas-dropped/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/how-to-choose-a-meta-ads-freelancer/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/meta-ads-audit-checklist/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>

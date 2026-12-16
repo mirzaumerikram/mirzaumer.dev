@@ -20,6 +20,11 @@
 - [How to fix duplicate purchase events in Meta](https://mirzaumer.dev/guides/fix-duplicate-purchase-events/)
 - [Meta Pixel vs Conversions API](https://mirzaumer.dev/guides/meta-pixel-vs-conversions-api/)
 - [Why Meta ads get clicks but no sales](https://mirzaumer.dev/guides/meta-ads-clicks-but-no-sales/)
+- [How much should a Shopify store spend on Facebook ads](https://mirzaumer.dev/guides/how-much-to-spend-on-facebook-ads-shopify/)
+- [Facebook ads strategy for clothing brands](https://mirzaumer.dev/guides/facebook-ads-strategy-for-clothing-brands/)
+- [Why your Meta Ads ROAS suddenly dropped](https://mirzaumer.dev/guides/why-meta-ads-roas-dropped/)
+- [How to choose a Meta Ads freelancer for your Shopify store](https://mirzaumer.dev/guides/how-to-choose-a-meta-ads-freelancer/)
+- [Meta Ads audit checklist for ecommerce brands](https://mirzaumer.dev/guides/meta-ads-audit-checklist/)
 
 ## Working with US clients
 - Works with US Shopify and DTC stores in writing (Fiverr messages or email), based in GMT+5, weekly written reports, payment protected by Fiverr.
