@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0W1KD9FVT0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0W1KD9FVT0');</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Fix Duplicate Meta Pixel Purchase Events on Shopify | Mirza Umer</title>
+<meta name="description" content="Duplicate Purchase events inflate ROAS and mislead Meta. Learn the common causes on Shopify and a step by step way to find and remove them.">
+<link rel="canonical" href="https://mirzaumer.dev/guides/fix-duplicate-purchase-events/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mirza Umer">
+<meta property="og:title" content="How to Fix Duplicate Meta Pixel Purchase Events on Shopify | Mirza Umer">
+<meta property="og:description" content="Duplicate Purchase events inflate ROAS and mislead Meta. Learn the common causes on Shopify and a step by step way to find and remove them.">
+<meta property="og:url" content="https://mirzaumer.dev/guides/fix-duplicate-purchase-events/">
+<meta property="og:image" content="https://mirzaumer.dev/assets/img/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mirzaumer.dev/assets/img/og.png?v=2">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=10">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove('js')},2500);</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to Fix Duplicate Purchase Events in Meta", "description": "Duplicate Purchase events inflate ROAS and mislead Meta. Learn the common causes on Shopify and a step by step way to find and remove them.", "url": "https://mirzaumer.dev/guides/fix-duplicate-purchase-events/", "mainEntityOfPage": "https://mirzaumer.dev/guides/fix-duplicate-purchase-events/", "image": "https://mirzaumer.dev/assets/img/og.png?v=2", "author": {"@type": "Person", "@id": "https://mirzaumer.dev/#person", "name": "Mirza Umer Ikram", "url": "https://mirzaumer.dev/"}, "publisher": {"@id": "https://mirzaumer.dev/#person"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mirzaumer.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://mirzaumer.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Fix Duplicate Purchase Events in Meta", "item": "https://mirzaumer.dev/guides/fix-duplicate-purchase-events/"}]}]}</script>
+</head>
+<style>.tbl-wrap{overflow-x:auto;margin:18px 0}.tbl-wrap table{width:100%;border-collapse:collapse;font-size:15px}.tbl-wrap th,.tbl-wrap td{border-bottom:1px solid var(--line,rgba(127,127,127,.25));padding:10px 12px;text-align:left;vertical-align:top}.answer{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0 0;max-width:62ch;font-size:18px}.byline{font-size:14px;margin-top:18px}</style>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span>View</span></div><div class="cursor-dot"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Mirza Umer, home"><img class="brand-logo" src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Mirza Umer<small>Meta Ads &amp; Tracking</small></span></a>
+  <nav class="nav-links" aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#reviews">Reviews</a><a href="/#about">About</a><a href="/#faq">FAQ</a></nav>
+  <div class="nav-cta"><span class="status"><i class="dot"></i>Taking new clients</span><a class="btn btn-primary btn-sm" href="/#contact" data-magnetic>Start a project <span class="arr">&rarr;</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button></div>
+</header>
+<div class="mmenu" id="mmenu"><nav aria-label="Mobile"><a href="/#services">Services <span>01</span></a><a href="/#work">Work <span>02</span></a><a href="/#reviews">Reviews <span>03</span></a><a href="/#about">About <span>04</span></a><a href="/#contact">Contact <span>05</span></a></nav><div class="mmenu-foot"><a href="mailto:mirzaumerikram114@gmail.com">mirzaumerikram114@gmail.com</a></div></div>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>How to Fix Duplicate Purchase Events in Meta</span></nav>
+  <span class="mono muted rv" style="display:block;margin-bottom:22px">Guide · Tracking · Shopify</span>
+  <h1 class="page-h1" data-split>How to Fix Duplicate Purchase Events in Meta</h1>
+  <p class="answer rv"><strong>Short answer:</strong> Duplicate purchases happen when more than one source sends the same order to Meta, or when browser and server events reach Meta without a shared event ID. The fix is to find every source, keep one browser and one server connection, and make sure both send the same event ID so Meta can deduplicate them.</p>
+  <p class="byline mono muted rv">By Mirza Umer, Meta Ads and Conversion Tracking Specialist · Published 16 December 2026</p>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap page-grid">
+  <article class="prose rv"><h2>Signs you have duplicates</h2>
+<ul><li>Events Manager shows clearly more Purchase events than Shopify orders for the same days</li>
+<li>Events Manager diagnostics warn about deduplication or event ID issues</li>
+<li>ROAS in Ads Manager looks far better than your actual revenue</li></ul>
+<h2>Common causes on Shopify</h2>
+<ul><li>The Pixel is hardcoded in the theme and also connected through the Facebook and Instagram sales channel</li>
+<li>A custom pixel in Shopify Settings, Customer events, sends Purchase alongside the official connection</li>
+<li>Tracking, upsell or review apps send their own Purchase event</li>
+<li>Google Tag Manager has a Meta tag that fires next to the app</li>
+<li>Server events are sent without an event ID, or with a different ID from the browser event</li>
+<li>Old code left in order status page scripts from a previous setup</li></ul>
+<h2>How to fix it, step by step</h2>
+<ol><li><strong>List every source.</strong> In Events Manager, open the Purchase event and note each connection method shown. Then check the order status page with the Meta Pixel Helper browser extension to see how many Pixels fire.</li>
+<li><strong>Remove hardcoded Pixel code.</strong> Search the theme code for the Pixel ID and remove old snippets. Check Settings, Customer events for custom pixels and old order status page scripts.</li>
+<li><strong>Turn off extra apps.</strong> Disconnect Meta tracking in any app that is not your chosen integration, and pause duplicate tags in Google Tag Manager.</li>
+<li><strong>Keep one clean integration.</strong> On most Shopify stores that is the Facebook and Instagram channel with customer data sharing set to its highest level, which sends browser and server events that are deduplicated for you.</li>
+<li><strong>Check event IDs on custom setups.</strong> If you send server events yourself, the browser and server versions of each Purchase must share the same event name and event ID.</li>
+<li><strong>Test.</strong> Open Test Events, place a test order, and confirm one Purchase with the right value. Then compare daily Purchase counts with Shopify orders for a few days.</li></ol>
+<h2>Why it matters</h2>
+<p>Duplicates do not only make reports look wrong. Meta optimises toward the conversions it receives, so inflated purchases teach the algorithm that weak ads and audiences are working. Clean data comes before any budget or creative decision.</p>
+<p>If you would rather have this checked and fixed for you, see <a href="/services/meta-pixel-capi-setup/">Meta Pixel and Conversions API setup</a>. Not sure whether your numbers are wrong at all? Start with <a href="/guides/meta-purchases-not-matching-shopify/">why Meta and Shopify purchases do not match</a>.</p></article>
+  <aside class="side-card rv">
+    <span class="mono muted" style="display:block;margin-bottom:14px">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9 rating from 50+ verified Fiverr reviews</span>
+    <h3>Want me to check your account?</h3>
+    <p>Send your store link and get a short written review with the three fixes I would make first. Free, no call needed.</p>
+    <a class="btn btn-primary" href="/#contact">Start here <span class="arr">&rarr;</span></a>
+    <h4 class="mono muted" style="margin:24px 0 10px;font-weight:400">Related</h4>
+    <ul class="related"><li><a href="/services/meta-pixel-capi-setup/">Meta Pixel and CAPI setup</a></li><li><a href="/guides/meta-purchases-not-matching-shopify/">Why Meta and Shopify do not match</a></li><li><a href="/guides/meta-pixel-vs-conversions-api/">Meta Pixel vs Conversions API</a></li><li><a href="/case-studies/health-brand-retargeting-capi/">Canadian health brand case study</a></li></ul>
+  </aside>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div><h4>Mirza Umer</h4><p class="muted" style="max-width:32ch;font-size:15px">Meta Ads expert and AI engineer for Shopify and DTC brands. Based in Lahore, working worldwide.</p></div>
+    <div><h4>Services</h4><ul><li><a href="/services/meta-ads-management/">Meta Ads specialist</a></li><li><a href="/services/meta-pixel-capi-setup/">Pixel &amp; CAPI setup</a></li><li><a href="/services/meta-ads-audit/">Audit &amp; account rescue</a></li><li><a href="/services/n8n-ai-automation/">n8n &amp; AI automation</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/#work">Work</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#reviews">Reviews</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="https://www.fiverr.com/mirzaumerikram" rel="noopener" target="_blank">Fiverr</a></li><li><a href="https://www.upwork.com/freelancers/~01cbf2591d36b6d93d" rel="noopener" target="_blank">Upwork</a></li><li><a href="https://www.linkedin.com/in/mirzaumerikram/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/mirzaumerikram" rel="noopener" target="_blank">GitHub</a></li></ul></div>
+  </div>
+  <div class="foot-word" aria-hidden="true">Mirza <span class="serif">Umer</span></div>
+  <div class="foot-bottom"><span>&copy; <span data-year>2026</span> Mirza Umer Ikram</span><span>Lahore <span class="clock">--:--</span></span><span>Designed and built by hand</span></div>
+</div></footer>
+<script src="/assets/js/vendor/gsap.min.js" defer></script>
+<script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+
+<script src="/assets/js/site.js?v=9" defer></script>
+</body>
+</html>
