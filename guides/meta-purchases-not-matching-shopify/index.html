@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0W1KD9FVT0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0W1KD9FVT0');</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Meta Reports Purchases but Shopify Does Not (and How to Check) | Mirza Umer</title>
+<meta name="description" content="Meta Ads Manager and Shopify count sales differently. Here is why the numbers do not match, which gaps are normal, and a step by step check to find real tracking problems.">
+<link rel="canonical" href="https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mirza Umer">
+<meta property="og:title" content="Why Meta Reports Purchases but Shopify Does Not (and How to Check) | Mirza Umer">
+<meta property="og:description" content="Meta Ads Manager and Shopify count sales differently. Here is why the numbers do not match, which gaps are normal, and a step by step check to find real tracking problems.">
+<meta property="og:url" content="https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/">
+<meta property="og:image" content="https://mirzaumer.dev/assets/img/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mirzaumer.dev/assets/img/og.png?v=2">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=10">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove('js')},2500);</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why Meta Reports Purchases but Shopify Does Not", "description": "Meta Ads Manager and Shopify count sales differently. Here is why the numbers do not match, which gaps are normal, and a step by step check to find real tracking problems.", "url": "https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/", "mainEntityOfPage": "https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/", "image": "https://mirzaumer.dev/assets/img/og.png?v=2", "author": {"@type": "Person", "@id": "https://mirzaumer.dev/#person", "name": "Mirza Umer Ikram", "url": "https://mirzaumer.dev/"}, "publisher": {"@id": "https://mirzaumer.dev/#person"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mirzaumer.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://mirzaumer.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Meta Reports Purchases but Shopify Does Not", "item": "https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/"}]}]}</script>
+</head>
+<style>.tbl-wrap{overflow-x:auto;margin:18px 0}.tbl-wrap table{width:100%;border-collapse:collapse;font-size:15px}.tbl-wrap th,.tbl-wrap td{border-bottom:1px solid var(--line,rgba(127,127,127,.25));padding:10px 12px;text-align:left;vertical-align:top}.answer{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0 0;max-width:62ch;font-size:18px}.byline{font-size:14px;margin-top:18px}</style>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span>View</span></div><div class="cursor-dot"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Mirza Umer, home"><img class="brand-logo" src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Mirza Umer<small>Meta Ads &amp; Tracking</small></span></a>
+  <nav class="nav-links" aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#reviews">Reviews</a><a href="/#about">About</a><a href="/#faq">FAQ</a></nav>
+  <div class="nav-cta"><span class="status"><i class="dot"></i>Taking new clients</span><a class="btn btn-primary btn-sm" href="/#contact" data-magnetic>Start a project <span class="arr">&rarr;</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button></div>
+</header>
+<div class="mmenu" id="mmenu"><nav aria-label="Mobile"><a href="/#services">Services <span>01</span></a><a href="/#work">Work <span>02</span></a><a href="/#reviews">Reviews <span>03</span></a><a href="/#about">About <span>04</span></a><a href="/#contact">Contact <span>05</span></a></nav><div class="mmenu-foot"><a href="mailto:mirzaumerikram114@gmail.com">mirzaumerikram114@gmail.com</a></div></div>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Why Meta Reports Purchases but Shopify Does Not</span></nav>
+  <span class="mono muted rv" style="display:block;margin-bottom:22px">Guide · Tracking · Shopify</span>
+  <h1 class="page-h1" data-split>Why Meta Reports Purchases but Shopify Does Not</h1>
+  <p class="answer rv"><strong>Short answer:</strong> Meta and Shopify measure different things. Shopify counts every order once, on the day it was placed. Meta counts purchases it can connect to an ad within an attribution window, can include view through and modelled conversions, and can be inflated by duplicate events. Some gap is normal; a large or growing gap usually means a tracking problem.</p>
+  <p class="byline mono muted rv">By Mirza Umer, Meta Ads and Conversion Tracking Specialist · Published 16 December 2026</p>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap page-grid">
+  <article class="prose rv"><h2>Why the two numbers are different</h2>
+<ul><li><strong>Attribution windows.</strong> Meta credits a purchase to an ad if it happened within the attribution setting, usually 7 days after a click or 1 day after a view. Shopify has no such rule, and it counts orders from every channel.</li>
+<li><strong>View through conversions.</strong> With a 1 day view window, someone who saw an ad but never clicked it, then bought, can still count in Meta.</li>
+<li><strong>Modelled conversions.</strong> When Meta cannot observe a purchase directly, for example because of iOS privacy settings, it can report estimated conversions.</li>
+<li><strong>Reporting date.</strong> Meta can report a conversion against the date of the ad interaction, while Shopify uses the order date. Short date ranges exaggerate this.</li>
+<li><strong>Time zone and currency.</strong> The ad account and the store can use different time zones or currencies, so "yesterday" is not the same 24 hours.</li>
+<li><strong>Duplicate events.</strong> If the Pixel is installed twice, or browser and server events are not deduplicated, one order can be counted more than once.</li>
+<li><strong>Refunds, cancellations and test orders.</strong> Shopify reports can exclude them; Meta keeps the original Purchase event.</li></ul>
+<h2>When Shopify shows more sales than Meta</h2>
+<p>This is the opposite problem and usually means Meta is missing data: ad blockers, browser privacy limits, a Pixel that does not fire on the order status page after a checkout change, or no Conversions API. Missing purchases hurt performance, because Meta can only optimise toward the buyers it can see.</p>
+<h2>A step by step check</h2>
+<ol><li><strong>Compare like with like.</strong> Use the same date range, at least 7 days, and confirm the time zone of the ad account and the store.</li>
+<li><strong>Count raw events.</strong> In Events Manager, open your Pixel, select the Purchase event and compare its daily count with Shopify orders for the same days. This removes attribution from the comparison.</li>
+<li><strong>Check event sources.</strong> In the same view, see whether purchases arrive from the browser, the server or both. Both is good, if they are deduplicated.</li>
+<li><strong>Look for duplicates.</strong> If Events Manager shows far more Purchase events than orders, follow the <a href="/guides/fix-duplicate-purchase-events/">duplicate purchase guide</a>.</li>
+<li><strong>Compare attribution settings.</strong> In Ads Manager, use the attribution comparison columns to see how many purchases come from views versus clicks.</li>
+<li><strong>Run a test order.</strong> Use Test Events in Events Manager while you place a test order, and confirm one Purchase with the right value and currency.</li></ol>
+<h2>What a healthy setup looks like</h2>
+<p>One Purchase per order in Events Manager, events from both browser and server with matching event IDs, the correct value and currency, and a gap in Ads Manager that you can explain by attribution rather than by errors.</p>
+<p>If the numbers still do not make sense, that is exactly what a <a href="/services/meta-pixel-capi-setup/">Pixel and Conversions API setup</a> review fixes. For a real example, see how a <a href="/case-studies/shopify-jewelry-pixel-capi-setup/">Shopify jewelry brand reached a 98.77% Pixel match rate</a>.</p></article>
+  <aside class="side-card rv">
+    <span class="mono muted" style="display:block;margin-bottom:14px">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9 rating from 50+ verified Fiverr reviews</span>
+    <h3>Want me to check your account?</h3>
+    <p>Send your store link and get a short written review with the three fixes I would make first. Free, no call needed.</p>
+    <a class="btn btn-primary" href="/#contact">Start here <span class="arr">&rarr;</span></a>
+    <h4 class="mono muted" style="margin:24px 0 10px;font-weight:400">Related</h4>
+    <ul class="related"><li><a href="/services/meta-pixel-capi-setup/">Meta Pixel and CAPI setup</a></li><li><a href="/guides/fix-duplicate-purchase-events/">Fix duplicate purchase events</a></li><li><a href="/guides/meta-pixel-vs-conversions-api/">Meta Pixel vs Conversions API</a></li><li><a href="/case-studies/shopify-jewelry-pixel-capi-setup/">Shopify jewelry brand case study</a></li></ul>
+  </aside>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div><h4>Mirza Umer</h4><p class="muted" style="max-width:32ch;font-size:15px">Meta Ads expert and AI engineer for Shopify and DTC brands. Based in Lahore, working worldwide.</p></div>
+    <div><h4>Services</h4><ul><li><a href="/services/meta-ads-management/">Meta Ads specialist</a></li><li><a href="/services/meta-pixel-capi-setup/">Pixel &amp; CAPI setup</a></li><li><a href="/services/meta-ads-audit/">Audit &amp; account rescue</a></li><li><a href="/services/n8n-ai-automation/">n8n &amp; AI automation</a></li></ul></div>
+    <div><h4>Site</h4><ul><li><a href="/#work">Work</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#reviews">Reviews</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="https://www.fiverr.com/mirzaumerikram" rel="noopener" target="_blank">Fiverr</a></li><li><a href="https://www.upwork.com/freelancers/~01cbf2591d36b6d93d" rel="noopener" target="_blank">Upwork</a></li><li><a href="https://www.linkedin.com/in/mirzaumerikram/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/mirzaumerikram" rel="noopener" target="_blank">GitHub</a></li></ul></div>
+  </div>
+  <div class="foot-word" aria-hidden="true">Mirza <span class="serif">Umer</span></div>
+  <div class="foot-bottom"><span>&copy; <span data-year>2026</span> Mirza Umer Ikram</span><span>Lahore <span class="clock">--:--</span></span><span>Designed and built by hand</span></div>
+</div></footer>
+<script src="/assets/js/vendor/gsap.min.js" defer></script>
+<script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+
+<script src="/assets/js/site.js?v=9" defer></script>
+</body>
+</html>
