@@ -15,6 +15,12 @@
 - $0.32 per landing page view, 747+ views (Phoenix short stay rental)
 - $9M+ revenue generated for clients
 
+## Guides
+- [Why Meta reports purchases but Shopify does not](https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/)
+- [How to fix duplicate purchase events in Meta](https://mirzaumer.dev/guides/fix-duplicate-purchase-events/)
+- [Meta Pixel vs Conversions API](https://mirzaumer.dev/guides/meta-pixel-vs-conversions-api/)
+- [Why Meta ads get clicks but no sales](https://mirzaumer.dev/guides/meta-ads-clicks-but-no-sales/)
+
 ## Working with US clients
 - Works with US Shopify and DTC stores in writing (Fiverr messages or email), based in GMT+5, weekly written reports, payment protected by Fiverr.
 

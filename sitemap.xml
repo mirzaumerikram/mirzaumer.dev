@@ -8,4 +8,9 @@
   <url><loc>https://mirzaumer.dev/case-studies/shopify-jewelry-pixel-capi-setup/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://mirzaumer.dev/case-studies/apparel-catalog-test-meta-ads/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://mirzaumer.dev/case-studies/health-brand-retargeting-capi/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mirzaumer.dev/guides/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/meta-purchases-not-matching-shopify/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/fix-duplicate-purchase-events/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/meta-pixel-vs-conversions-api/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mirzaumer.dev/guides/meta-ads-clicks-but-no-sales/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>
