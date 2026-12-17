@@ -1,0 +1,55 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Changed sitemap URLs separated by spaces'
+        required: true
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify search engines about changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time, urllib.request as web, xml.etree.ElementTree as ET
+          root = 'https://mirzaumer.dev/'
+          key = '33b0e2cf7545696a7e35cd02384ee64f'
+          def locations(data):
+              return {e.text for e in ET.fromstring(data).findall('.//{*}loc') if e.text.startswith(root)}
+          current = locations(open('sitemap.xml','rb').read())
+          before = os.environ['BEFORE']
+          if before:
+              def git(*args):
+                  return subprocess.check_output(['git', *args])
+              old = locations(git('show', before + ':sitemap.xml'))
+              paths = git('diff','--no-renames','--name-only','-z',before,'HEAD').decode().split('\0')
+              changed = {root + p.removesuffix('index.html') for p in paths if p.endswith('.html')}
+              pages = (changed & (old | current)) | (old ^ current)
+              if not pages:
+                  raise SystemExit(0)
+              time.sleep(90)
+          else:
+              pages = set(os.environ['PAGES'].split())
+              if not pages or not pages <= current:
+                  raise ValueError('Use only URLs from sitemap.xml')
+          if web.urlopen(root + key + '.txt',timeout=20).read().decode().strip() != key:
+              raise ValueError('Check deployed IndexNow key')
+          payload = dict(host='mirzaumer.dev', key=key, urlList=sorted(pages))
+          req = web.Request('https://api.indexnow.org/indexnow', json.dumps(payload).encode(), {'Content-Type':'application/json'})
+          with web.urlopen(req,timeout=30) as response:
+              print('IndexNow HTTP',response.status,'for',len(pages),'URLs',sorted(pages))
+          PY
