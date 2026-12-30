@@ -492,3 +492,16 @@ section[id],[id].sec{scroll-margin-top:84px}
 .step{width:auto;gap:28px}
 @media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.steps{grid-template-columns:1fr}.step{min-height:0;gap:24px}.step-n{font-size:72px}}
+
+/* guides & tools on homepage */
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.res-card{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2);transition:border-color .2s,transform .2s}
+.res-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.res-card strong{font-weight:500;font-size:17px;letter-spacing:-.01em}
+.res-card span{font-size:14px;color:var(--fg-2)}
+.res-tools{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.res-tools ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.res-tools a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.res-tools a:hover{border-color:var(--accent)}
+@media(max-width:900px){.res-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.res-grid{grid-template-columns:1fr}}
